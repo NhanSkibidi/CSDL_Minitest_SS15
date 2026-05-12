@@ -117,4 +117,21 @@ begin
 end //
 delimiter ;
 
+-- Test Trigger checkScore: nhập điểm sai
+insert into grades values ('SV03','MH02',12); 
+-- sẽ tự động gán score = 10
+
+-- Test Transaction thêm SV02
+select * from students where student_id='SV02';
+
+-- Test Trigger logGradeUpdate: sửa điểm
+update grades set score=9 where student_id='SV01' and subject_id='MH02';
+select * from grade_log;
+
+-- Test Procedure pay_tuition
+call pay_tuition();
+select * from students where student_id='SV01';
+
+-- Test Trigger tg_prevent_pass_update: sửa điểm qua môn
+update grades set score=9.5 where student_id='SV01' and subject_id='MH01';
 
